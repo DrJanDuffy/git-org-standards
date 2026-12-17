@@ -19,6 +19,8 @@ Based on:
 | `.github/pull_request_template.md` | PR checklist |
 | `.claude/commands/` | Boris-style loops: `/babysit`, `/pr-pruner`, etc. |
 | `.claude/LOOPS.md` | Loop design guide |
+| `program.md` | Human-owned Karpathy-style policy (weekly replay) |
+| `docs/agent-loop-contract.md` | Org-wide loop + verification contract |
 | `.pre-commit-config.yaml` | Secret detection, commitlint, formatting |
 | `commitlint.config.mjs` | Conventional Commits enforcement |
 
@@ -65,9 +67,16 @@ Based on:
 
 After applying, edit the `## Project-Specific` section in each repo's `CLAUDE.md`.
 
+## Weekly harness replay
+
+Cursor automation **Agent harness weekly replay** (Mondays 09:00 UTC) refreshes this repo via `program.md` + `/weekly-harness-replay`. Aligned GitHub schedule: `.github/workflows/sync-standards.yml`.
+
 ## Sources
 
+- [Claude Code `/goal`](https://code.claude.com/docs/en/goal) · [scheduled tasks / `/loop`](https://code.claude.com/docs/en/scheduled-tasks) · [best practices](https://code.claude.com/docs/en/best-practices)
+- [Getting started with loops (Anthropic)](https://claude.com/resources/articles/getting-started-with-loops)
 - [Boris Cherny 15 tips (Mar 2026)](https://x.com/bcherny/status/2038454336355999749)
+- [Karpathy autoresearch program.md](https://github.com/karpathy/autoresearch/blob/master/program.md)
 - [Karpathy Guidelines](https://github.com/forrestchang/andrej-karpathy-skills)
 - [Karpathy LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
 - [Nate's Prompt Stack](https://natesnewsletter.substack.com/p/my-prompt-stack-for-work-16-prompts)

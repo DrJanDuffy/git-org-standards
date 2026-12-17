@@ -8,7 +8,8 @@ Instructions for AI coding agents (Cursor, Claude Code, Codex, Copilot).
 |------|-------------------|
 | Plan before code | Shift+Tab×2 (Plan mode) in Claude Code |
 | Long-running task | `/goal <verifiable condition>` |
-| Scheduled automation | `/loop 5m <skill or prompt>` |
+| Scheduled automation | `/loop 5m <skill or prompt>` or Cursor Automation cron |
+| Weekly standards replay | `/weekly-harness-replay` (see `program.md`) |
 | Large parallel migration | `/batch "<description>"` |
 | Verify frontend work | Browser MCP or Chrome extension |
 | Fresh session per task | New chat; don't mix unrelated work |
@@ -41,8 +42,9 @@ Instructions for AI coding agents (Cursor, Claude Code, Codex, Copilot).
 
 ## Prompting (Nate's Patterns)
 
-**Goal-driven:** Transform vague requests into verifiable outcomes.
-**Few-shot:** Show format examples when output structure matters.
-**Chain-of-thought:** For complex logic, think step-by-step before coding.
+**Context engineering:** Retrieve only what the step needs; avoid stuffing full history into one window.
+**Goal-driven:** Transform vague requests into transcript-verifiable outcomes (`/goal` with turn caps).
+**Specification / intent:** State what must not change before coding.
+**Evaluation:** Require command output or CI status as evidence.
 
-When stuck, ask: "What would 'done' look like? What tests prove it works?"
+For complex work run `/nate-situation-brief` first. When stuck: "What command proves done? What is the turn budget?"

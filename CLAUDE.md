@@ -31,11 +31,20 @@ For multi-step tasks, state a brief plan with verify checks per step.
 ## Boris Cherny Workflow (Claude Code)
 
 1. **Plan mode first** — Use Plan mode (Shift+Tab×2) for harder tasks. Iterate on plan before executing.
-2. **Verify output** — Give Claude a way to check its work (tests, browser, lint). Iterate until verified.
-3. **One task per session** — Start fresh sessions for new tasks. Use `/branch` or `--fork-session` to explore alternatives.
-4. **CLAUDE.md is living docs** — Add anything Claude gets wrong repeatedly to this file.
-5. **Parallel worktrees** — Use `claude -w` for parallel sessions on different branches.
-6. **Small PRs** — Target <400 lines changed. One logical change per PR.
+2. **Verify output** — Give Claude a way to check its work (tests, browser, lint). Iterate until verified. Ask for **evidence** (command + output), not "done."
+3. **One job per loop** — Each `/loop` or routine handles one repetitive task with one exit check.
+4. **One task per session** — Start fresh sessions for unrelated work. Use `/branch` or `--fork-session` to explore alternatives.
+5. **CLAUDE.md is living docs** — Add anything Claude gets wrong repeatedly to this file (or a skill).
+6. **Parallel worktrees** — Use `claude -w` for parallel sessions on different branches.
+7. **Small PRs** — Target <400 lines changed. One logical change per PR.
+
+### Scheduling (pick the simplest that fits)
+
+- **`/goal`** — Verifiable end state in the current session; include turn/time cap in the condition ([docs](https://code.claude.com/docs/en/goal)).
+- **`/loop`** — Recurring poll while the session stays open ([docs](https://code.claude.com/docs/en/scheduled-tasks)).
+- **Cursor Automation / cloud tasks** — Durable schedules without a local machine; scope connectors and permissions tightly.
+
+See [`docs/agent-loop-contract.md`](docs/agent-loop-contract.md) and human-owned [`program.md`](program.md) for org-wide replay rules.
 
 ## Git Workflow (2026 Best Practices)
 
@@ -46,17 +55,22 @@ For multi-step tasks, state a brief plan with verify checks per step.
 
 ## Nate's Prompting Patterns (Agentic Era)
 
+**Context engineering > prompt polish.** Keep per-step context minimal; store durable decisions in repo docs, not bloated chat.
+
+Four skills (2026): conversation · context engineering · specification/intent · evaluation. Use command `/nate-situation-brief` before large work.
+
 When given ambiguous tasks, use goal-driven prompts:
 ```
 Read this repo and session history. Analyze the exact intent and goals.
-Write a /goal prompt with verifiable success criteria.
+Write a /goal prompt with verifiable success criteria (transcript-checkable).
 If unclear, ask clarifying questions before implementing.
 ```
 
 For complex work, define success criteria upfront:
-- What does "done" look like? (tests pass, build succeeds, specific behavior verified)
+- What does "done" look like? (specific command exit codes, build artifacts, behavior checks)
 - What should NOT change?
 - What verification steps must pass?
+- Who checks independently (advisor, subagent review, CI)?
 
 ## Project-Specific
 
