@@ -1,6 +1,6 @@
 # Agent loop contract (org-wide)
 
-Last refreshed: 2026-12-17. Parent policy: [`program.md`](../program.md).
+Last refreshed: 2026-12-21. Parent policy: [`program.md`](../program.md).
 
 ## Done contract (start every loop)
 
@@ -17,12 +17,15 @@ Last refreshed: 2026-12-17. Parent policy: [`program.md`](../program.md).
 
 | Mechanism | When to use | Stops when |
 |-----------|-------------|------------|
-| **`/goal`** | Substantial work with verifiable end state in-session | Evaluator sees condition met/impossible, error, or turn cap in condition |
-| **`/loop`** | Poll PRs, CI, deploys, queues while session is open | You cancel, work completes, or session ends |
+| **`/goal`** | Substantial work with verifiable end state in-session | Evaluator sees condition met/impossible, error, `/goal clear`, or turn cap in condition |
+| **`/loop`** | Poll PRs, CI, deploys, queues while session is open | You cancel (Esc), work completes, or session ends |
+| **Stop hook** | Every session in hook scope; deterministic or model-evaluated checks | Your script/prompt decides whether another turn is required |
 | **Cursor Automation (cron)** | Durable weekly/org refresh without local machine | Run finishes per automation template |
-| **Cloud/Desktop scheduled tasks** | Overnight or cross-session maintenance | Task definition + permission mode |
+| **Cloud/Desktop scheduled tasks** | Overnight or cross-session maintenance without open session | Task definition + permission mode; cloud min interval often 1h |
 
-Evaluator models for `/goal` only read the **transcript** — write conditions like "`npm test` exits 0" not "tests pass" without a command.
+**Picker (2026-12):** Finish line provable in the transcript → `/goal`. Something outside the session changes on its own timetable (CI, deploy, review) → `/loop` (fixed interval if timing matters; omit interval for Claude-chosen pacing). On supported builds, **Monitor** can replace polling for event-driven waits.
+
+Evaluator models for `/goal` only read the **transcript** — write conditions like "`npm test` exits 0" not "tests pass" without a command. Include constraints that must hold on the way ("no changes outside `src/foo`"). Bound runtime with "or stop after N turns" in the condition text.
 
 ## Boris Cherny (one job + verification)
 
@@ -39,16 +42,18 @@ Evaluator models for `/goal` only read the **transcript** — write conditions l
 - **Fixed budget** per iteration; log attempts; keep improvements, revert failures.
 - **Simplicity tie-breaker** — prefer deleting code when metrics hold.
 
-## Nate (context engineering + prompting skills)
+## Nate (four prompting disciplines + verification)
 
-Long-running agents fail when the context **desk** fills with noise, not only when cross-session **library** memory is weak.
+Long-running agents fail when the per-step context window fills with noise; durable **library** memory (repo docs, skills, `program.md`) carries what the chat cannot.
 
-Four disciplines (2026 framing):
+Four disciplines ([public Nate framing](https://www.natebjones.com/videos/prompting-four-skills), 2026):
 
-1. **Conversation** — chat-shaped Q&A (table stakes).
-2. **Context engineering** — what enters the window each step (retrieve, chunk, summarize).
-3. **Specification / intent** — what must not change; why the work exists.
-4. **Evaluation** — observable pass/fail before accepting "done".
+1. **Prompt craft** — synchronous session instructions; iterate on wording when output is wrong.
+2. **Context engineering** — curate tokens each step: system prompts, tools, retrieved docs, history (the other ~99% of what the model sees).
+3. **Intent engineering** — encode goals, trade-offs, and decision boundaries so agents act on purpose, not vibes.
+4. **Specification engineering** — durable specs (commands, `program.md`, skills) that survive across sessions.
+
+**Evaluation** (Boris / Anthropic) sits across all four: tests, build, browser, or hooks — observable pass/fail before "done."
 
 Use `.claude/commands/nate-situation-brief.md` before large agentic tasks.
 

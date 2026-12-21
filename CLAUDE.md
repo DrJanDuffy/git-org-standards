@@ -57,7 +57,9 @@ See [`docs/agent-loop-contract.md`](docs/agent-loop-contract.md) and human-owned
 
 **Context engineering > prompt polish.** Keep per-step context minimal; store durable decisions in repo docs, not bloated chat.
 
-Four skills (2026): conversation · context engineering · specification/intent · evaluation. Use command `/nate-situation-brief` before large work.
+Four disciplines (2026): **prompt craft** · **context engineering** · **intent engineering** · **specification engineering**. Verification (tests/build/browser) is separate but mandatory. Use `/nate-situation-brief` before large work.
+
+**Loop picker:** transcript-verifiable finish line → `/goal` with turn cap; external timetable (CI/deploy/review) → `/loop` (fixed interval or Claude-chosen delay).
 
 When given ambiguous tasks, use goal-driven prompts:
 ```

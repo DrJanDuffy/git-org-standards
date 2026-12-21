@@ -73,12 +73,14 @@ Cursor automation **Agent harness weekly replay** (Mondays 09:00 UTC) refreshes 
 
 ## Sources
 
+Last parallel refresh: **2026-12-21** (Claude Code docs, Anthropic loops article, Karpathy `autoresearch`, Nate public excerpts; direct `x.com` profile fetch may 403 — use indexed links below).
+
 - [Claude Code `/goal`](https://code.claude.com/docs/en/goal) · [scheduled tasks / `/loop`](https://code.claude.com/docs/en/scheduled-tasks) · [best practices](https://code.claude.com/docs/en/best-practices)
 - [Getting started with loops (Anthropic)](https://claude.com/resources/articles/getting-started-with-loops)
 - [Boris Cherny 15 tips (Mar 2026)](https://x.com/bcherny/status/2038454336355999749)
 - [Karpathy autoresearch program.md](https://github.com/karpathy/autoresearch/blob/master/program.md)
 - [Karpathy Guidelines](https://github.com/forrestchang/andrej-karpathy-skills)
 - [Karpathy LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
-- [Nate's Prompt Stack](https://natesnewsletter.substack.com/p/my-prompt-stack-for-work-16-prompts)
+- [Nate four disciplines (video)](https://www.natebjones.com/videos/prompting-four-skills) · [Substack](https://natesnewsletter.substack.com/)
 - [Conventional Commits](https://www.conventionalcommits.org/)
 - [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)

@@ -40,11 +40,17 @@ Instructions for AI coding agents (Cursor, Claude Code, Codex, Copilot).
 - PRs under 400 lines when possible
 - Squash merge to `main`
 
-## Prompting (Nate's Patterns)
+## Prompting (Nate's four disciplines)
 
-**Context engineering:** Retrieve only what the step needs; avoid stuffing full history into one window.
-**Goal-driven:** Transform vague requests into transcript-verifiable outcomes (`/goal` with turn caps).
-**Specification / intent:** State what must not change before coding.
-**Evaluation:** Require command output or CI status as evidence.
+| Discipline | Agent habit |
+|------------|-------------|
+| Prompt craft | Short, testable instructions for this turn |
+| Context engineering | Load only what the step needs (skills, files, tools) |
+| Intent engineering | State goals, trade-offs, and what must not change |
+| Specification engineering | Put repeatable rules in `CLAUDE.md`, skills, `program.md` |
+
+**Verification (Boris):** command output or CI status as evidence — not bare "done."
+
+**`/goal` vs `/loop`:** provable finish in transcript → `/goal` (+ turn cap); waiting on CI/deploy/review → `/loop`.
 
 For complex work run `/nate-situation-brief` first. When stuck: "What command proves done? What is the turn budget?"

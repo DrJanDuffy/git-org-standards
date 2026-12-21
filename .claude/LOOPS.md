@@ -3,14 +3,24 @@
 Inspired by [@bcherny](https://x.com/bcherny) — turn recurring workflows into `/loop` + skills.  
 Org contract: [`docs/agent-loop-contract.md`](../docs/agent-loop-contract.md) · Human policy: [`program.md`](../program.md)
 
-## Scheduling matrix (2026-12)
+## Scheduling matrix (2026-12-21)
 
 | Tool | Runs while | Needs machine on | Best for |
 |------|------------|------------------|----------|
 | `/loop 5m …` | Session open | Yes | PR/CI babysitting, deploy polling |
-| `/goal …` | Session open | Yes | Migrate/fix until tests + lint green |
+| `/loop` (no interval) | Session open | Yes | Claude picks 1m–1h delay from observed state |
+| `/goal …` | Session open | Yes | Migrate/fix until transcript shows checks pass |
+| Stop hook | Every turn in scope | Yes | Repo-wide guardrails; complements `/goal` |
 | Cursor Automation cron | Cloud | No | Weekly standards refresh (`sync-standards.yml` aligns Mon 9am UTC) |
 | Claude Cloud scheduled task | Anthropic cloud | No | Cross-repo maintenance without local clone |
+
+### `/goal` vs `/loop` (quick pick)
+
+- **Transcript-verifiable done** (tests exit 0, `git status` clean, Lighthouse score in log) → `/goal` with "or stop after N turns."
+- **External clock** (CI, deploy, human review) → `/loop` with interval, or omit interval for dynamic pacing.
+- **Durable without open session** → cloud/desktop scheduled task or Cursor Automation — not `/loop` alone.
+
+When Monitor is available, prefer it over tight `/loop` polling for long-running external jobs (fewer wasted turns).
 
 ## Recommended Loops
 
