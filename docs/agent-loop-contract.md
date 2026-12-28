@@ -1,6 +1,6 @@
 # Agent loop contract (org-wide)
 
-Last refreshed: 2026-12-21. Parent policy: [`program.md`](../program.md).
+Last refreshed: 2026-12-28. Parent policy: [`program.md`](../program.md).
 
 ## Done contract (start every loop)
 
@@ -12,6 +12,17 @@ Last refreshed: 2026-12-21. Parent policy: [`program.md`](../program.md).
 | Constraints | Security, fair housing, complexity budget, no-go actions |
 | Budget | Turn/time/iteration/cost cap |
 | Stop | Checks pass, cap reached, or capability missing |
+
+## Four loop types (Anthropic delegation ladder)
+
+| Type | Trigger | Stop | Primitive | Best for |
+|------|---------|------|-----------|----------|
+| Turn-based | User prompt | Agent judges done or blocked | Chat / agentic turn | Short, one-off work |
+| Goal-based | `/goal` in session | Condition met, impossible, error, or turn cap in condition | `/goal` or Stop hook | Migrations, acceptance criteria, measurable finish lines |
+| Time-based | Interval or schedule | You cancel or external job completes | `/loop`, cloud/desktop tasks | PR babysitting, deploy polls, recurring reports |
+| Proactive | Event (webhook, inbox, monitor) | Handler completes or caps | Monitor, automations, GitHub Actions | Triage streams without a human in the loop |
+
+Start with the simplest type; escalate only when the job repeats or needs unattended turns.
 
 ## Scheduling (Claude Code + Cursor)
 
@@ -30,10 +41,11 @@ Evaluator models for `/goal` only read the **transcript** — write conditions l
 ## Boris Cherny (one job + verification)
 
 1. **One repetitive job per loop** — one finish line, one schedule.
-2. **Verification beats polish** — tests, build, browser, or app behavior; not lint-only theater.
-3. **Encode fixes in CLAUDE.md/skills** when the same mistake repeats.
+2. **Verification beats polish** — run the product (simulator, browser, Docker), not lint-only theater; encode manual QA as [verification skills](https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills) (standalone, embedded, or chained).
+3. **Encode fixes in CLAUDE.md/skills** when Claude errs — do not re-prompt the same correction in chat.
 4. **Worktrees** for parallel agents on different branches.
 5. **Auto mode** for unattended loops; keep human gates on destructive or live writes.
+6. **Talk to routines** — `/loop` + slash commands/skills carry prompts; the human defines the loop, not every turn.
 
 ## Karpathy (autoresearch-shaped repos)
 

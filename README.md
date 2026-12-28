@@ -73,14 +73,15 @@ Cursor automation **Agent harness weekly replay** (Mondays 09:00 UTC) refreshes 
 
 ## Sources
 
-Last parallel refresh: **2026-12-21** (Claude Code docs, Anthropic loops article, Karpathy `autoresearch`, Nate public excerpts; direct `x.com` profile fetch may 403 — use indexed links below).
+Last parallel refresh: **2026-12-28** (Claude Code docs, Anthropic loops + verification-skills articles, Karpathy `autoresearch`, Nate four-disciplines excerpts; direct `x.com` profile fetch may 403 — use indexed links below).
 
 - [Claude Code `/goal`](https://code.claude.com/docs/en/goal) · [scheduled tasks / `/loop`](https://code.claude.com/docs/en/scheduled-tasks) · [best practices](https://code.claude.com/docs/en/best-practices)
 - [Getting started with loops (Anthropic)](https://claude.com/resources/articles/getting-started-with-loops)
+- [Building verification loops with skills (Anthropic)](https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills)
 - [Boris Cherny 15 tips (Mar 2026)](https://x.com/bcherny/status/2038454336355999749)
 - [Karpathy autoresearch program.md](https://github.com/karpathy/autoresearch/blob/master/program.md)
 - [Karpathy Guidelines](https://github.com/forrestchang/andrej-karpathy-skills)
 - [Karpathy LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
-- [Nate four disciplines (video)](https://www.natebjones.com/videos/prompting-four-skills) · [Substack](https://natesnewsletter.substack.com/)
+- [Nate four disciplines (Substack, Feb 2026)](https://natesnewsletter.substack.com/p/prompting-just-split-into-4-different) · [video](https://www.natebjones.com/videos/prompting-four-skills)
 - [Conventional Commits](https://www.conventionalcommits.org/)
 - [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)

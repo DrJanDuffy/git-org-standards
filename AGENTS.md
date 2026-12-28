@@ -24,14 +24,16 @@ Instructions for AI coding agents (Cursor, Claude Code, Codex, Copilot).
 
 ## Verification Loop (Boris Cherny)
 
-> The most important tip: give the agent a way to verify its output.
+> The most important tip: give the agent a way to verify its output (run the app, not lint-only).
 
 ```
 1. Implement change
-2. Run verification (tests / lint / browser / build)
-3. If verification fails → fix → repeat until pass
+2. Run verification (tests / build / browser / simulator per project skill)
+3. If verification fails → fix → encode the check in a skill or CLAUDE.md → repeat until pass
 4. Only then mark complete
 ```
+
+Reference: [Anthropic — verification loops as skills](https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills).
 
 ## Git Conventions
 

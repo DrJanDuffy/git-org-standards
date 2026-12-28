@@ -3,7 +3,18 @@
 Inspired by [@bcherny](https://x.com/bcherny) — turn recurring workflows into `/loop` + skills.  
 Org contract: [`docs/agent-loop-contract.md`](../docs/agent-loop-contract.md) · Human policy: [`program.md`](../program.md)
 
-## Scheduling matrix (2026-12-21)
+## Four loop types (Anthropic, 2026)
+
+| Type | When | Tooling |
+|------|------|---------|
+| Turn-based | You steer each prompt | Chat / plan mode |
+| Goal-based | Verifiable done in transcript | `/goal` + turn cap |
+| Time-based | Recurring or external clocks | `/loop`, scheduled tasks |
+| Proactive | Event-driven triage | Monitor, webhooks, Cursor cron |
+
+See [Getting started with loops](https://claude.com/resources/articles/getting-started-with-loops).
+
+## Scheduling matrix (2026-12-28)
 
 | Tool | Runs while | Needs machine on | Best for |
 |------|------------|------------------|----------|
@@ -56,6 +67,7 @@ Run these in Claude Code from the repo root:
 3. **Verifiable exit** — `/goal` conditions must be provable from transcript output (test exit codes, `gh pr checks`, build logs).
 4. **Safety nets** — Turn caps in `/goal` text; permission allowlists in `.claude/settings.json` for unattended `/loop`.
 5. **Living docs** — Repeated mistakes → update `CLAUDE.md` or a skill, not one-off chat reminders.
+6. **Verification skills** — Hand-check steps become `.claude/skills/` or `/verify`; see [Anthropic verification loops guide](https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills).
 
 ## Karpathy-style repo loops
 

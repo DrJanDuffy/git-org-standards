@@ -31,7 +31,7 @@ For multi-step tasks, state a brief plan with verify checks per step.
 ## Boris Cherny Workflow (Claude Code)
 
 1. **Plan mode first** — Use Plan mode (Shift+Tab×2) for harder tasks. Iterate on plan before executing.
-2. **Verify output** — Give Claude a way to check its work (tests, browser, lint). Iterate until verified. Ask for **evidence** (command + output), not "done."
+2. **Verify output** — Give Claude a way to check its work (tests, browser, simulator — not lint alone). Prefer `.claude/skills/` verification loops when checks repeat ([guide](https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills)). Ask for **evidence** (command + output), not "done."
 3. **One job per loop** — Each `/loop` or routine handles one repetitive task with one exit check.
 4. **One task per session** — Start fresh sessions for unrelated work. Use `/branch` or `--fork-session` to explore alternatives.
 5. **CLAUDE.md is living docs** — Add anything Claude gets wrong repeatedly to this file (or a skill).
